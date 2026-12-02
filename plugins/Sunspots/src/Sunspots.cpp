@@ -442,7 +442,7 @@ void Sunspots::loadSettings()
 	instrument_ = conf_->value("Sunspots/instrument", "HMI").toString() == "PHI" ? Instrument::PHI : Instrument::HMI;
 	continuousUseCacheOnly_ = conf_->value("Sunspots/continuous_use_cache_only", false).toBool();
 	deleteSourceAfterMakingTexture_ = conf_->value("Sunspots/delete_source_after_making_texture", false).toBool();
-	maxImageAgeMinutes_ = qBound(6, conf_->value("Sunspots/max_image_age_minutes", 180).toInt(), 9999);
+	maxImageAgeHours_ = qBound(1, conf_->value("Sunspots/max_image_age_hours", 6).toInt(), 9999);
 }
 
 void Sunspots::setDialogVisible(const bool enable)
@@ -669,13 +669,13 @@ void Sunspots::removeImageSource(const Record& record)
 	}
 }
 
-void Sunspots::setMaxImageAgeMinutes(int minutes)
+void Sunspots::setMaxImageAgeHours(int hours)
 {
-	minutes = qBound(6, minutes, 9999);
-	if (maxImageAgeMinutes_ == minutes) return;
-	maxImageAgeMinutes_ = minutes;
-	conf_->setValue("Sunspots/max_image_age_minutes", minutes);
-	emit maxImageAgeMinutesChanged(minutes);
+	hours = qBound(1, hours, 9999);
+	if (maxImageAgeHours_ == hours) return;
+	maxImageAgeHours_ = hours;
+	conf_->setValue("Sunspots/max_image_age_hours", hours);
+	emit maxImageAgeHoursChanged(hours);
 	if (autoDownload_ && textureEnabled) pollTime();
 }
 
@@ -775,7 +775,7 @@ bool Sunspots::isFast() const
 bool Sunspots::imageNeedsUpdate(const Record& record) const
 {
 	if (!record.time.isValid() || record.instrument != instrument_) return true;
-	return std::abs(StelApp::getInstance().getCore()->getJDE() - record.julianDayTT()) * 1440. >= maxImageAgeMinutes_;
+	return std::abs(StelApp::getInstance().getCore()->getJDE() - record.julianDayTT()) * 24. >= maxImageAgeHours_;
 }
 
 bool Sunspots::hasCachedImagesForInstrument() const

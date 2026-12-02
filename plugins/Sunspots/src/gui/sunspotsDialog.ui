@@ -348,16 +348,16 @@ HMI and PHI without a suffix denote the standard science products.</string>
           <item row="1" column="3">
            <widget class="QSpinBox" name="maxImageAgeSpinBox">
             <property name="suffix">
-             <string> min</string>
+             <string> h</string>
             </property>
             <property name="minimum">
-             <number>6</number>
+             <number>1</number>
             </property>
             <property name="maximum">
              <number>9999</number>
             </property>
             <property name="value">
-             <number>180</number>
+             <number>6</number>
             </property>
            </widget>
           </item>

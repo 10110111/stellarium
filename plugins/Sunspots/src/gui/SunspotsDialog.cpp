@@ -144,7 +144,7 @@ void SunspotsDialog::createDialogContent()
 	connectBoolProperty(ui_->autoDownloadCB, "Sunspots.autoDownload");
 	connectBoolProperty(ui_->continuousUseCacheOnly, "Sunspots.continuousUseCacheOnly");
 	connectBoolProperty(ui_->deleteSourceAfterMakingTexture, "Sunspots.deleteSourceAfterMakingTexture");
-	connectIntProperty(ui_->maxImageAgeSpinBox, "Sunspots.maxImageAgeMinutes");
+	connectIntProperty(ui_->maxImageAgeSpinBox, "Sunspots.maxImageAgeHours");
 	connect(ui_->hmiRadioButton, &QRadioButton::clicked, this,
 	        [this] { sunspots_->setInstrument(Sunspots::Instrument::HMI); });
 	connect(ui_->phiRadioButton, &QRadioButton::clicked, this,

@@ -54,8 +54,8 @@ class Sunspots : public StelModule
 	Q_PROPERTY(bool deleteSourceAfterMakingTexture READ isDeleteSourceAfterMakingTexture
 	           WRITE setDeleteSourceAfterMakingTexture
 	           NOTIFY deleteSourceAfterMakingTextureChanged)
-	Q_PROPERTY(int maxImageAgeMinutes READ getMaxImageAgeMinutes WRITE setMaxImageAgeMinutes
-	           NOTIFY maxImageAgeMinutesChanged)
+	Q_PROPERTY(int maxImageAgeHours READ getMaxImageAgeHours WRITE setMaxImageAgeHours
+	           NOTIFY maxImageAgeHoursChanged)
 public:
 	//! Source of photospheric continuum observations.
 	enum class Instrument { HMI, PHI };
@@ -109,7 +109,8 @@ public:
 	{
 		return cacheEmptyError_ && textureEnabled && continuousUseCacheOnly_;
 	}
-	int getMaxImageAgeMinutes() const { return maxImageAgeMinutes_; }
+	//! Maximum permitted absolute image age, in whole hours.
+	int getMaxImageAgeHours() const { return maxImageAgeHours_; }
 	//! Translated title identifying the displayed image's instrument, or the selected instrument when none is shown.
 	QString displayedImageTitle() const;
 	//! Date and time of the image currently applied to the Sun, or N/A when none is shown.
@@ -157,8 +158,8 @@ public slots:
 	//! Confirm removal of an observation's files, canceling and waiting for its active job first.
 	//! If it is displayed and Show is enabled, select a replacement using the current selection policy.
 	void deleteCachedImage(QString cacheBaseName);
-	//! Set the maximum absolute distance between simulation time and the displayed observation, in minutes.
-	void setMaxImageAgeMinutes(int minutes);
+	//! Set the maximum absolute distance between simulation time and the displayed observation, in hours.
+	void setMaxImageAgeHours(int hours);
 	//! Fetch availability and apply the nearest observation regardless of the current image's age.
 	void downloadForSimTime();
 	//! Disable automatic updates and apply the latest observation from the selected instrument.
@@ -177,7 +178,7 @@ signals:
 	void autoDownloadChanged(bool enabled);
 	void continuousUseCacheOnlyChanged(bool enabled);
 	void deleteSourceAfterMakingTextureChanged(bool enabled);
-	void maxImageAgeMinutesChanged(int minutes);
+	void maxImageAgeHoursChanged(int hours);
 	void statusChanged();
 	//! Completed cache entries may have been added or removed.
 	void cacheChanged();
@@ -228,7 +229,7 @@ private:
 	bool cacheClearPending_ = false;
 	//! Jobs that finish or select their observation during the confirmation must remain protected.
 	QSet<QString> cacheClearProtectedBaseNames_;
-	int maxImageAgeMinutes_ = 180;
+	int maxImageAgeHours_ = 6;
 	//! Keep preparing the texture if Show is switched off after the job has begun.
 	bool prepareTextureForJob_ = false;
 	bool forceImageUpdateForJob_ = false;
